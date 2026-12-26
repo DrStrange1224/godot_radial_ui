@@ -19,3 +19,5 @@ texture = ExtResource("1_f3sb7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="item" unique_id=1206103608]
 shape = SubResource("RectangleShape2D_4kxuq")
+
+[connection signal="input_event" from="item" to="item" method="_on_input_event"]

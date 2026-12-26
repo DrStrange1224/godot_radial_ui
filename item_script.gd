@@ -15,8 +15,11 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	radial_menu.on_draw(draw_arc, draw_char)
 
-func _input(event: InputEvent) -> void:
-	radial_menu.on_input(event)
-
 func _on_select(index : int) -> void:
 	print("Selected: ", index)
+
+func _input(event: InputEvent) -> void:
+	radial_menu.on_release(event)
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	radial_menu.on_input(event)

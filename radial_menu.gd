@@ -80,7 +80,11 @@ func on_input(event : InputEvent) -> void:
 	event.button_index == MOUSE_BUTTON_LEFT:
 		if event.is_pressed():
 			_open_menu()
-		else:
+
+func on_release(event : InputEvent) -> void:
+	if event is InputEventMouseButton and\
+	event.button_index == MOUSE_BUTTON_LEFT:
+		if !event.is_pressed():
 			_close_menu()
 
 func _open_menu() -> void:
