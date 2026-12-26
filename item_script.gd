@@ -1,6 +1,7 @@
 class_name Item extends StaticBody2D
 
 @export var props : RadialMenuProps = RadialMenuProps.new()
+var radial_menu : RadialMenu = RadialMenu.new()
 
 @onready var _sector_angle := TAU / props.sectors_cnt
 
@@ -11,6 +12,7 @@ var _mouse_angle := 0.0
 var _opening := false
 
 func _ready() -> void:
+	radial_menu.on_ready()
 	for i in range(props.sectors_cnt):
 		_degrees.push_back([
 			props.start_angle + _sector_angle * i + _eps,
@@ -39,8 +41,9 @@ func _draw() -> void:
 	if !_opening:
 		return
 	
+	var _start = 0.0
 	for i in range(props.sectors_cnt):
-		var _start = props.start_angle * i + _eps
+		_start = props.start_angle * i + _eps
 		if _selected_sector == i:
 			draw_arc(
 				Vector2.ZERO,
