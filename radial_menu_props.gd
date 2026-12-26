@@ -7,6 +7,9 @@ class_name RadialMenuProps extends Resource
 		assert(val > 0, "Sectors count can't be equal to 0 or less than 0")
 		sectors_cnt = val
 
+@export var sector_names : Array[String]
+var use_names : bool = true
+
 ## other values will be detected by godot functions
 
 @export var radius := 60
@@ -23,3 +26,10 @@ class_name RadialMenuProps extends Resource
 @export var selected_font_color : Color = Color.DARK_RED
 @export var font_size : int = 16
 @export var selected_font_size : int = 20
+
+var selected_sector := -1
+var eps := deg_to_rad(5)
+var degrees = []
+var mouse_angle := 0.0
+var opening := false
+var sector_angle := 0.0
