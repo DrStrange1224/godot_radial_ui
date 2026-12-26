@@ -2,6 +2,10 @@
 
 Little addon that allows you to add 2D radial menu on item.
 
+## Prerequirements
+
+Add [radial_menu.gd](./radial_menu.gd) and [radial_menu_props.gd](./radial_menu_props.gd) to your project.
+
 ## Example of implementing
 
 ```gdscript
