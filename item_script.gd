@@ -10,6 +10,11 @@ class_name Item extends StaticBody2D
 @export var color := Color.CADET_BLUE
 @export var selected_color := Color.YELLOW
 @export var not_select_distance := 40
+@export var font : Font = SystemFont.new()
+@export var font_color : Color = Color.WHITE
+@export var selected_font_color : Color = Color.DARK_RED
+@export var font_size : int = 16
+@export var selected_font_size : int = 20
 
 @onready var _sector_angle := TAU / sectors_cnt
 
@@ -31,7 +36,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _opening:
 		if Vector2.ZERO.distance_to(get_local_mouse_position()) <= not_select_distance:
-			print("short distance")
 			_selected_sector = -1
 		else:
 			_mouse_angle = wrapf(get_local_mouse_position().angle(), 0.0, TAU)
@@ -61,9 +65,11 @@ func _draw() -> void:
 				selected_width
 			)
 			draw_char(
-				SystemFont.new(),
+				font,
 				selected_radius * Vector2.RIGHT.rotated(lerp(_degrees[i][0], _degrees[i][1], 0.5)),
-				str(i)
+				str(i),
+				selected_font_size,
+				selected_font_color
 			)
 		else:
 			draw_arc(
@@ -76,9 +82,11 @@ func _draw() -> void:
 				width
 			)
 			draw_char(
-				SystemFont.new(),
+				font,
 				radius * Vector2.RIGHT.rotated(lerp(_degrees[i][0], _degrees[i][1], 0.5)),
-				str(i)
+				str(i),
+				font_size,
+				font_color
 			)
 
 func _open_menu() -> void:
