@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://ecbs0mne8r6b" path="res://icon.svg" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://wyagagf8wv5f" path="res://item_script.gd" id="1_fj7yv"]
+[ext_resource type="Script" uid="uid://div52nm28ed52" path="res://radial_menu_props.gd" id="2_tlwt5"]
+
+[sub_resource type="Resource" id="Resource_fj7yv"]
+script = ExtResource("2_tlwt5")
+metadata/_custom_type_script = "uid://div52nm28ed52"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(64, 64)
@@ -12,6 +17,7 @@ size = Vector2(64, 64)
 position = Vector2(508, 297)
 input_pickable = true
 script = ExtResource("1_fj7yv")
+props = SubResource("Resource_fj7yv")
 
 [node name="Sprite2D" type="Sprite2D" parent="item" unique_id=1142838347]
 scale = Vector2(0.5, 0.5)

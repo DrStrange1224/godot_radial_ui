@@ -1,22 +1,8 @@
 class_name Item extends StaticBody2D
 
-@export var sectors_cnt := 3
-@export var radius := 60
-@export var width := 40
-@export var selected_radius := 70
-@export var selected_width := 45
-@export var start_angle := 0.5
-@export var detalisation := 10
-@export var color := Color.CADET_BLUE
-@export var selected_color := Color.YELLOW
-@export var not_select_distance := 40
-@export var font : Font = SystemFont.new()
-@export var font_color : Color = Color.WHITE
-@export var selected_font_color : Color = Color.DARK_RED
-@export var font_size : int = 16
-@export var selected_font_size : int = 20
+@export var props : RadialMenuProps = RadialMenuProps.new()
 
-@onready var _sector_angle := TAU / sectors_cnt
+@onready var _sector_angle := TAU / props.sectors_cnt
 
 var _selected_sector := -1
 var _eps := deg_to_rad(5)
@@ -25,9 +11,10 @@ var _mouse_angle := 0.0
 var _opening := false
 
 func _ready() -> void:
-	for i in range(sectors_cnt):
+	for i in range(props.sectors_cnt):
 		_degrees.push_back([
-			start_angle + _sector_angle * i + _eps, start_angle + _sector_angle * (i + 1) - _eps
+			props.start_angle + _sector_angle * i + _eps,
+			props.start_angle + _sector_angle * (i + 1) - _eps
 		])
 	print(_eps)
 	print(_sector_angle)
@@ -35,7 +22,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if _opening:
-		if Vector2.ZERO.distance_to(get_local_mouse_position()) <= not_select_distance:
+		if Vector2.ZERO.distance_to(get_local_mouse_position()) <= props.not_select_distance:
 			_selected_sector = -1
 		else:
 			_mouse_angle = wrapf(get_local_mouse_position().angle(), 0.0, TAU)
@@ -52,41 +39,41 @@ func _draw() -> void:
 	if !_opening:
 		return
 	
-	for i in range(sectors_cnt):
-		var _start = start_angle * i + _eps
+	for i in range(props.sectors_cnt):
+		var _start = props.start_angle * i + _eps
 		if _selected_sector == i:
 			draw_arc(
 				Vector2.ZERO,
-				selected_radius,
+				props.selected_radius,
 				_degrees[i][0],
 				_degrees[i][1],
-				detalisation,
-				selected_color,
-				selected_width
+				props.detalisation,
+				props.selected_color,
+				props.selected_width
 			)
 			draw_char(
-				font,
-				selected_radius * Vector2.RIGHT.rotated(lerp(_degrees[i][0], _degrees[i][1], 0.5)),
+				props.font,
+				props.selected_radius * Vector2.RIGHT.rotated(lerp(_degrees[i][0], _degrees[i][1], 0.5)),
 				str(i),
-				selected_font_size,
-				selected_font_color
+				props.selected_font_size,
+				props.selected_font_color
 			)
 		else:
 			draw_arc(
 				Vector2.ZERO,
-				radius,
+				props.radius,
 				_degrees[i][0],
 				_degrees[i][1],
-				detalisation,
-				color,
-				width
+				props.detalisation,
+				props.color,
+				props.width
 			)
 			draw_char(
-				font,
-				radius * Vector2.RIGHT.rotated(lerp(_degrees[i][0], _degrees[i][1], 0.5)),
+				props.font,
+				props.radius * Vector2.RIGHT.rotated(lerp(_degrees[i][0], _degrees[i][1], 0.5)),
 				str(i),
-				font_size,
-				font_color
+				props.font_size,
+				props.font_color
 			)
 
 func _open_menu() -> void:
